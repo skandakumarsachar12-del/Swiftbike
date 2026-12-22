@@ -67,7 +67,7 @@ return;
 }
 const script = document.createElement('script');
 script.id = 'google-maps-places-sdk';
-script.src = ⁠https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent( apiKey )}&libraries=places&v=weekly⁠;
+script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent( apiKey )}&libraries=places&v=weekly`;
 script.async = true;
 script.onload = () => resolve(Boolean(window.google?.maps));
 script.onerror = () => resolve(false);
@@ -341,8 +341,8 @@ const toRad = (d) => (d * Math.PI) / 180;
 const dLat = toRad(lat2 - lat1);
 const dLng = toRad(lng2 - lng1);
 const a =
-Math.sin(dLat / 2)  2 +
-Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2)  2;
+Math.sin(dLat / 2) ** 2 +
+Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
 return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 function findNearestLocality(lat, lng) {
@@ -357,7 +357,7 @@ best = loc;
 }
 return {
 ...best,
-name: bestDist < 1.8 ? best.name : ⁠Near ${best.name}⁠,
+name: bestDist < 1.8 ? best.name : `Near ${best.name}`,
 lat: Number(lat.toFixed(5)),
 lng: Number(lng.toFixed(5)),
 };
@@ -471,7 +471,7 @@ layersRef.current = { pickup: null, drop: null, line: null, bike: null };
 const pinIcon = (bg, letter) =>
 L.divIcon({
 className: '',
-html: ⁠<div style="width:26px;height:26px;border-radius:9999px;background:${bg};color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(15,23,42,0.28);">${letter}</div>⁠,
+html: `<div style="width:26px;height:26px;border-radius:9999px;background:${bg};color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(15,23,42,0.28);">${letter}</div>`,
 iconSize: [26, 26],
 iconAnchor: [13, 13],
 });
@@ -504,7 +504,7 @@ if (bikePos) {
 layersRef.current.bike = L.marker([bikePos.lat, bikePos.lng], {
 icon: L.divIcon({
 className: '',
-html: ⁠<div style="width:34px;height:34px;border-radius:9999px;background:#2563EB;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 6px 16px rgba(37,99,235,0.45);">🛵</div>⁠,
+html: `<div style="width:34px;height:34px;border-radius:9999px;background:#2563EB;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 6px 16px rgba(37,99,235,0.45);">🛵</div>`,
 iconSize: [34, 34],
 iconAnchor: [17, 17],
 }),
@@ -526,14 +526,14 @@ return (
 <button
 type="button"
 onClick={() => setMapMode('leaflet')}
-className={⁠rounded-full px-2.5 py-1 text-[10px] font-bold transition ${ mapMode === 'leaflet' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600' }⁠}
+className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${ mapMode === 'leaflet' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600' }`}
 >
 Map
 </button>
 <button
 type="button"
 onClick={() => setMapMode('svg')}
-className={⁠rounded-full px-2.5 py-1 text-[10px] font-bold transition ${ mapMode === 'svg' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600' }⁠}
+className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${ mapMode === 'svg' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600' }`}
 >
 Grid
 </button>
@@ -571,7 +571,7 @@ return (
 {pickup && (() => {
 const p = toSvgPoint(pickup.lat, pickup.lng);
 return (
-<g transform={⁠translate(${p.x}, ${p.y})⁠}>
+<g transform={`translate(${p.x}, ${p.y})`}>
 <circle r="11" fill="#16A34A" stroke="#fff" strokeWidth="3" />
 <text y="3.5" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="800">P</text>
 </g>
@@ -580,7 +580,7 @@ return (
 {drop && (() => {
 const p = toSvgPoint(drop.lat, drop.lng);
 return (
-<g transform={⁠translate(${p.x}, ${p.y})⁠}>
+<g transform={`translate(${p.x}, ${p.y})`}>
 <circle r="11" fill="#DC2626" stroke="#fff" strokeWidth="3" />
 <text y="3.5" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="800">D</text>
 </g>
@@ -589,7 +589,7 @@ return (
 {bikePos && (() => {
 const p = toSvgPoint(bikePos.lat, bikePos.lng);
 return (
-<g transform={⁠translate(${p.x}, ${p.y})⁠}>
+<g transform={`translate(${p.x}, ${p.y})`}>
 <circle r="14" fill="#2563EB" stroke="#fff" strokeWidth="3" />
 <text y="4" textAnchor="middle" fontSize="12">🛵</text>
 </g>
@@ -650,8 +650,8 @@ if (gmapsResults.length > 0) {
 setLiveResults(gmapsResults);
 return;
 }
-const viewbox = ⁠${BENGALURU_BOUNDS.minLng},${BENGALURU_BOUNDS.maxLat},${BENGALURU_BOUNDS.maxLng},${BENGALURU_BOUNDS.minLat}⁠;
-const nomUrl = ⁠https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&bounded=1&viewbox=${encodeURIComponent( viewbox )}&limit=8&q=${encodeURIComponent(⁠${q}, Bengaluru⁠)}⁠;
+const viewbox = `${BENGALURU_BOUNDS.minLng},${BENGALURU_BOUNDS.maxLat},${BENGALURU_BOUNDS.maxLng},${BENGALURU_BOUNDS.minLat}`;
+const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&bounded=1&viewbox=${encodeURIComponent( viewbox )}&limit=8&q=${encodeURIComponent(`${q}, Bengaluru`)}`;
 const res = await fetch(nomUrl, {
 signal: controller.signal,
 headers: { Accept: 'application/json' },
@@ -682,7 +682,7 @@ isLive: true,
 .filter(Boolean);
 }
 if (parsed.length === 0) {
-const photonUrl = ⁠https://photon.komoot.io/api/?q=${encodeURIComponent( ⁠${q} Bengaluru⁠ )}&lat=12.9716&lon=77.5946&limit=8⁠;
+const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent( `${q} Bengaluru` )}&lat=12.9716&lon=77.5946&limit=8`;
 const pRes = await fetch(photonUrl, { signal: controller.signal });
 if (pRes.ok) {
 const pData = await pRes.json();
@@ -767,7 +767,7 @@ className="absolute left-0 right-0 top-[calc(100%+6px)] z-[600] max-h-72 overflo
 key={z}
 type="button"
 onClick={() => setZoneFilter(z)}
-className={⁠shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${ zoneFilter === z ? 'bg-[#1D4ED8] text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200' }⁠}
+className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${ zoneFilter === z ? 'bg-[#1D4ED8] text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200' }`}
 >
 {z}
 </button>
@@ -797,7 +797,7 @@ No matching Bengaluru area or PIN. Try 560040, 560057, 1st Cross Attiguppe, or C
 <>
 {liveResults.map((loc, idx) => (
 <button
-key={⁠live-${loc.lat}-${loc.lng}-${idx}⁠}
+key={`live-${loc.lat}-${loc.lng}-${idx}`}
 type="button"
 onClick={() => {
 onSelect(loc);
@@ -833,7 +833,7 @@ Outside Bengaluru bike zone
 )}
 {matches.map((loc) => (
 <button
-key={⁠${loc.name}-${loc.pin}⁠}
+key={`${loc.name}-${loc.pin}`}
 type="button"
 onClick={() => {
 onSelect(loc);
@@ -915,7 +915,7 @@ status: 'arriving',
 partner: DEFAULT_PARTNER,
 progress: 0.15,
 bikePos: { lat: prev.pickup.lat + 0.01, lng: prev.pickup.lng - 0.008 },
-headingText: ⁠Heading towards ${prev.pickup.name}⁠,
+headingText: `Heading towards ${prev.pickup.name}`,
 };
 setOrders((list) => list.map((o) => (o.id === updated.id ? updated : o)));
 return updated;
@@ -940,7 +940,7 @@ return {
 status: 'in_transit',
 progress: 0.1,
 bikePos: { lat: prev.pickup.lat, lng: prev.pickup.lng },
-headingText: ⁠On the way to ${prev.drop.name}⁠,
+headingText: `On the way to ${prev.drop.name}`,
 };
 }
 return { ...prev, progress: next, bikePos: { lat, lng } };
@@ -955,7 +955,7 @@ const done = {
 status: 'delivered',
 progress: 1,
 bikePos: { lat: prev.drop.lat, lng: prev.drop.lng },
-headingText: ⁠Delivered at ${prev.drop.name}⁠,
+headingText: `Delivered at ${prev.drop.name}`,
 };
 setOrders((list) => list.map((o) => (o.id === done.id ? done : o)));
 return done;
@@ -1012,13 +1012,13 @@ return;
 }
 if (paymentMethod === 'Wallet') {
 if (walletBalance < currentQuote.totalFare) {
-setFormError(⁠Insufficient Wallet balance (₹${walletBalance}). Switch to UPI or Cash.⁠);
+setFormError(`Insufficient Wallet balance (₹${walletBalance}). Switch to UPI or Cash.`);
 return;
 }
 setWalletBalance((w) => w - currentQuote.totalFare);
 }
 const order = {
-id: ⁠SB-${Math.floor(10000 + Math.random() * 89999)}⁠,
+id: `SB-${Math.floor(10000 + Math.random() * 89999)}`,
 pickup,
 drop,
 vehicleType,
@@ -1049,7 +1049,7 @@ const code = promoCode.trim().toUpperCase();
 if (!code) return;
 if (code === 'BLR20' || code === 'PORTER20' || code === 'FIRST20') {
 setAppliedPromo({ code, discount: 20 });
-setPromoMsg(⁠₹20 off applied with ${code}⁠);
+setPromoMsg(`₹20 off applied with ${code}`);
 } else if (code === 'EV15') {
 setAppliedPromo({ code, discount: 15 });
 setPromoMsg('₹15 EV ride discount applied');
@@ -1070,7 +1070,7 @@ status: 'arriving',
 partner: DEFAULT_PARTNER,
 progress: 0.4,
 bikePos: { lat: prev.pickup.lat + 0.006, lng: prev.pickup.lng - 0.005 },
-headingText: ⁠Arriving at ${prev.pickup.name}⁠,
+headingText: `Arriving at ${prev.pickup.name}`,
 };
 } else if (prev.status === 'arriving') {
 updated = {
@@ -1081,7 +1081,7 @@ bikePos: {
 lat: prev.pickup.lat + (prev.drop.lat - prev.pickup.lat) * 0.35,
 lng: prev.pickup.lng + (prev.drop.lng - prev.pickup.lng) * 0.35,
 },
-headingText: ⁠Delivering to ${prev.drop.name}⁠,
+headingText: `Delivering to ${prev.drop.name}`,
 };
 } else if (prev.status === 'in_transit') {
 updated = {
@@ -1089,7 +1089,7 @@ updated = {
 status: 'delivered',
 progress: 1,
 bikePos: { lat: prev.drop.lat, lng: prev.drop.lng },
-headingText: ⁠Delivered at ${prev.drop.name}⁠,
+headingText: `Delivered at ${prev.drop.name}`,
 };
 }
 setOrders((list) => list.map((o) => (o.id === updated.id ? updated : o)));
@@ -1117,10 +1117,10 @@ e.preventDefault();
 if (!newLabel.trim()) return;
 setSavedPlaces((prev) => [
 {
-id: ⁠sav-${Date.now()}⁠,
+id: `sav-${Date.now()}`,
 label: newLabel.trim(),
 locality: newLocality,
-note: newNote.trim() || ⁠${newLocality.zone} Bengaluru⁠,
+note: newNote.trim() || `${newLocality.zone} Bengaluru`,
 },
 ...prev,
 ]);
@@ -1204,7 +1204,7 @@ Serviceable
 <button
 type="button"
 onClick={() => setSelectionMode('pickup')}
-className={⁠flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${ selectionMode === 'pickup' ? 'border-[#16A34A] bg-emerald-50 ring-2 ring-emerald-200' : 'border-[#16A34A] bg-white' }⁠}
+className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${ selectionMode === 'pickup' ? 'border-[#16A34A] bg-emerald-50 ring-2 ring-emerald-200' : 'border-[#16A34A] bg-white' }`}
 title="Tap map to set Pickup"
 >
 <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
@@ -1233,7 +1233,7 @@ className="inline-flex items-center gap-1 rounded-full border border-slate-200 b
 <button
 type="button"
 onClick={() => setSelectionMode('drop')}
-className={⁠flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${ selectionMode === 'drop' ? 'border-[#DC2626] bg-red-50 ring-2 ring-red-200' : 'border-[#DC2626] bg-white' }⁠}
+className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${ selectionMode === 'drop' ? 'border-[#DC2626] bg-red-50 ring-2 ring-red-200' : 'border-[#DC2626] bg-white' }`}
 title="Tap map to set Drop"
 >
 <span className="h-2 w-2 rounded-full bg-[#DC2626]" />
@@ -1291,7 +1291,7 @@ return (
 key={p.id}
 type="button"
 onClick={() => setParcelType(p.id)}
-className={⁠flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${ active ? 'border-[#F59E0B] bg-[#F59E0B] text-slate-950' : 'border-slate-200 bg-white text-slate-700' }⁠}
+className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${ active ? 'border-[#F59E0B] bg-[#F59E0B] text-slate-950' : 'border-slate-200 bg-white text-slate-700' }`}
 >
 <Icon className="h-3 w-3" />
 {p.label}
@@ -1355,7 +1355,7 @@ className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover
 <button
 type="button"
 onClick={() => setVehicleType('standard')}
-className={⁠rounded-2xl border-2 p-3 text-left transition ${ vehicleType === 'standard' ? 'border-[#1D4ED8] bg-blue-50/70' : 'border-slate-200 bg-white' }⁠}
+className={`rounded-2xl border-2 p-3 text-left transition ${ vehicleType === 'standard' ? 'border-[#1D4ED8] bg-blue-50/70' : 'border-slate-200 bg-white' }`}
 >
 <div className="flex items-center justify-between">
 <Bike className="h-5 w-5 text-[#1D4ED8]" />
@@ -1367,7 +1367,7 @@ className={⁠rounded-2xl border-2 p-3 text-left transition ${ vehicleType === '
 <button
 type="button"
 onClick={() => setVehicleType('ev')}
-className={⁠rounded-2xl border-2 p-3 text-left transition ${ vehicleType === 'ev' ? 'border-emerald-600 bg-emerald-50/70' : 'border-slate-200 bg-white' }⁠}
+className={`rounded-2xl border-2 p-3 text-left transition ${ vehicleType === 'ev' ? 'border-emerald-600 bg-emerald-50/70' : 'border-slate-200 bg-white' }`}
 >
 <div className="flex items-center justify-between">
 <Zap className="h-5 w-5 text-emerald-600" />
@@ -1399,7 +1399,7 @@ Apply
 <div className="grid grid-cols-3 gap-2">
 {[
 { id: 'UPI', label: 'UPI / GPay', icon: ShieldCheck },
-{ id: 'Wallet', label: ⁠Wallet (₹${walletBalance})⁠, icon: Wallet },
+{ id: 'Wallet', label: `Wallet (₹${walletBalance})`, icon: Wallet },
 { id: 'Cash', label: 'Cash at Drop', icon: Banknote },
 ].map((m) => {
 const Icon = m.icon;
@@ -1409,7 +1409,7 @@ return (
 key={m.id}
 type="button"
 onClick={() => setPaymentMethod(m.id)}
-className={⁠flex items-center justify-center gap-1 rounded-xl border py-2 text-[11px] font-bold transition ${ active ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]' : 'border-slate-200 bg-white text-slate-600' }⁠}
+className={`flex items-center justify-center gap-1 rounded-xl border py-2 text-[11px] font-bold transition ${ active ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]' : 'border-slate-200 bg-white text-slate-600' }`}
 >
 <Icon className="h-3.5 w-3.5" />
 {m.label}
@@ -1470,7 +1470,7 @@ Book Bike · Pay ₹{currentQuote.totalFare}
 ? 'Delivered!'
 : activeOrder.status === 'searching'
 ? 'Finding a partner...'
-: ⁠Arriving in ~${activeOrder.etaMins} mins⁠}
+: `Arriving in ~${activeOrder.etaMins} mins`}
 </h2>
 </div>
 <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-black text-[#2563EB]">
@@ -1481,10 +1481,10 @@ Book Bike · Pay ₹{currentQuote.totalFare}
 {timelineSteps.map((s, idx) => (
 <div key={s.key} className="space-y-1">
 <div
-className={⁠h-1.5 rounded-full transition ${ idx <= activeStepIdx ? 'bg-[#2563EB]' : 'bg-slate-200' }⁠}
+className={`h-1.5 rounded-full transition ${ idx <= activeStepIdx ? 'bg-[#2563EB]' : 'bg-slate-200' }`}
 />
 <div
-className={⁠text-[9px] font-bold leading-tight ${ idx <= activeStepIdx ? 'text-slate-900' : 'text-slate-400' }⁠}
+className={`text-[9px] font-bold leading-tight ${ idx <= activeStepIdx ? 'text-slate-900' : 'text-slate-400' }`}
 >
 {s.label}
 </div>
@@ -1516,13 +1516,13 @@ className={⁠text-[9px] font-bold leading-tight ${ idx <= activeStepIdx ? 'text
 </div>
 <div className="mt-3 grid grid-cols-3 gap-2">
 <a
-href={⁠tel:${activeOrder.partner.phone}⁠}
+href={`tel:${activeOrder.partner.phone}`}
 className="flex items-center justify-center gap-1 rounded-xl bg-emerald-600 py-2 text-[11px] font-bold text-white"
 >
 <Phone className="h-3.5 w-3.5" /> Call
 </a>
 <a
-href={⁠https://wa.me/${activeOrder.partner.phone.replace(/\D/g, '')}⁠}
+href={`https://wa.me/${activeOrder.partner.phone.replace(/\D/g, '')}`}
 target="_blank"
 rel="noreferrer"
 className="flex items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 text-[11px] font-bold text-white"
@@ -1530,7 +1530,7 @@ className="flex items-center justify-center gap-1 rounded-xl bg-slate-900 py-2 t
 <MessageCircle className="h-3.5 w-3.5 text-emerald-400" /> WhatsApp
 </a>
 <a
-href={⁠https://www.google.com/maps/dir/?api=1&origin=${activeOrder.pickup.lat},${activeOrder.pickup.lng}&destination=${activeOrder.drop.lat},${activeOrder.drop.lng}&travelmode=two_wheeler⁠}
+href={`https://www.google.com/maps/dir/?api=1&origin=${activeOrder.pickup.lat},${activeOrder.pickup.lng}&destination=${activeOrder.drop.lat},${activeOrder.drop.lng}&travelmode=two_wheeler`}
 target="_blank"
 rel="noreferrer"
 className="flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white py-2 text-[11px] font-bold text-[#2563EB]"
@@ -1606,7 +1606,7 @@ className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
 <div className="flex items-center justify-between">
 <span className="text-xs font-black text-slate-900">{order.id}</span>
 <span
-className={⁠rounded-full px-2.5 py-0.5 text-[10px] font-bold capitalize ${ order.status === 'delivered' ? 'bg-emerald-100 text-emerald-700' : order.status === 'cancelled' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-[#2563EB]' }⁠}
+className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold capitalize ${ order.status === 'delivered' ? 'bg-emerald-100 text-emerald-700' : order.status === 'cancelled' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-[#2563EB]' }`}
 >
 {order.status.replace('_', ' ')}
 </span>
@@ -1796,9 +1796,9 @@ return (
 key={tab.id}
 type="button"
 onClick={() => setNavTab(tab.id)}
-className={⁠flex flex-col items-center gap-0.5 text-[10px] font-bold transition ${ active ? 'text-[#2563EB]' : 'text-slate-400 hover:text-slate-600' }⁠}
+className={`flex flex-col items-center gap-0.5 text-[10px] font-bold transition ${ active ? 'text-[#2563EB]' : 'text-slate-400 hover:text-slate-600' }`}
 >
-<Icon className={⁠h-5 w-5 ${active ? 'stroke-[2.5]' : ''}⁠} />
+<Icon className={`h-5 w-5 ${active ? 'stroke-[2.5]' : ''}`} />
 {tab.label}
 </button>
 );
