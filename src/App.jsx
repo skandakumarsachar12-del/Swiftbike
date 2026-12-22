@@ -525,7 +525,9 @@ return (
 <div className="absolute right-3 top-3 z-[400] flex rounded-full border border-slate-200 bg-white/95 p-0.5 shadow-sm backdrop-blur">
 <button
 type="button"
-onClick={() => setMapMode('leaflet')}
+onClick={() => {
+if (window.L) setMapMode('leaflet');
+}}
 className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${ mapMode === 'leaflet' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600' }`}
 >
 Map
@@ -895,7 +897,10 @@ gstin: '29AABCS1429B1Z5',
 const standardQuote = useMemo(() => calculateFareDetails(pickup, drop, 'standard'), [pickup, drop]);
 const evQuote = useMemo(() => calculateFareDetails(pickup, drop, 'ev'), [pickup, drop]);
 const rawCurrentQuote = vehicleType === 'ev' ? evQuote : standardQuote;
-const discountAmount = appliedPromo ? Math.min(appliedPromo.discount, rawCurrentQuote.totalFare - 20) : 0;
+const promoApplies = Boolean(appliedPromo) && (!appliedPromo.evOnly || vehicleType === 'ev');
+const discountAmount = promoApplies
+? Math.max(0, Math.min(appliedPromo.discount, rawCurrentQuote.totalFare - 20))
+: 0;
 const currentQuote = useMemo(
 () => ({
 ...rawCurrentQuote,
@@ -904,6 +909,10 @@ totalFare: Math.max(20, rawCurrentQuote.totalFare - discountAmount),
 }),
 [rawCurrentQuote, discountAmount]
 );
+useEffect(() => {
+if (!activeOrder) return;
+setOrders((list) => list.map((o) => (o.id === activeOrder.id ? activeOrder : o)));
+}, [activeOrder]);
 useEffect(() => {
 if (!activeOrder || activeOrder.status !== 'searching') return;
 const t = setTimeout(() => {
@@ -1042,6 +1051,9 @@ dateLabel: 'Just now',
 };
 setOrders((prev) => [order, ...prev]);
 setActiveOrder(order);
+setAppliedPromo(null);
+setPromoCode('');
+setPromoMsg('');
 setStep(3);
 };
 const applyPromoCode = () => {
@@ -1051,8 +1063,9 @@ if (code === 'BLR20' || code === 'PORTER20' || code === 'FIRST20') {
 setAppliedPromo({ code, discount: 20 });
 setPromoMsg(`₹20 off applied with ${code}`);
 } else if (code === 'EV15') {
-setAppliedPromo({ code, discount: 15 });
-setPromoMsg('₹15 EV ride discount applied');
+setAppliedPromo({ code, discount: 15, evOnly: true });
+if (vehicleType !== 'ev') setVehicleType('ev');
+setPromoMsg('₹15 EV ride discount applied (EV Bike Saver)');
 } else {
 setAppliedPromo(null);
 setPromoMsg('Try BLR20 or EV15');
@@ -1098,6 +1111,9 @@ return updated;
 };
 const handleCancelOrder = () => {
 if (!activeOrder) return;
+if (activeOrder.paymentMethod === 'Wallet') {
+setWalletBalance((w) => w + activeOrder.totalFare);
+}
 setOrders((list) => list.map((o) => (o.id === activeOrder.id ? { ...o, status: 'cancelled' } : o)));
 setActiveOrder(null);
 setStep(1);
