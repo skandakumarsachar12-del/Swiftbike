@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import {
 Bike,
 Zap,
@@ -1805,6 +1806,7 @@ className={`flex flex-col items-center gap-0.5 text-[10px] font-bold transition 
 })}
 </nav>
 </div>
+<SpeedInsights />
 </div>
 );
 }
